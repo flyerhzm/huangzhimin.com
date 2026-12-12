@@ -1,7 +1,23 @@
-huangzhimin.com
-===================
+# huangzhimin.com
 
-Usage
------
+## Run locally
 
-    docker run --rm --label=jekyll --volume=$(pwd):/srv/jekyll -it -p $(docker-machine ip `docker-machine active`):4000:4000 jekyll/jekyll jekyll serve
+Install the Ruby version in `.ruby-version`, then run:
+
+```sh
+bundle install
+bundle exec jekyll serve
+```
+
+## Deploy to Cloudflare Pages
+
+Build the site and upload `_site` to the `huangzhimin-com` Pages project. Log
+in to Wrangler with the Cloudflare account that owns the project before
+uploading.
+
+```sh
+JEKYLL_ENV=production bundle exec jekyll build
+npx wrangler pages deploy _site --project-name huangzhimin-com --branch master
+```
+
+Check the deployment at [huangzhimin-com.pages.dev](https://huangzhimin-com.pages.dev).
