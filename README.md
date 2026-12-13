@@ -11,9 +11,9 @@ bundle exec jekyll serve
 
 ## Deploy to Cloudflare Pages
 
-Build the site and upload `_site` to the `huangzhimin-com` Pages project. Log
-in to Wrangler with the Cloudflare account that owns the project before
-uploading.
+Deployment is manual: build the site and upload `_site` to the
+`huangzhimin-com` Pages project. Log in to Wrangler with the Cloudflare account
+that owns the project before uploading.
 
 ```sh
 JEKYLL_ENV=production bundle exec jekyll build
